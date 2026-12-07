@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalCare Clinic | Patient Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">✚</span>
+                <div>
+                    <h1>VitalCare Clinic</h1>
+                    <p>Patient Information Display Portal</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#addPatient">Add Patient</a>
+                <a href="#records">Patient Records</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome-section" id="dashboard">
+            <div>
+                <p class="small-heading">CLINIC MANAGEMENT SYSTEM</p>
+                <h2>Dashboard Overview</h2>
+                <p>Welcome to the Patient Information Management Portal.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3>Total Patients</h3>
+                <p id="totalPatients">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👨</div>
+                <h3>Male Patients</h3>
+                <p id="malePatients">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👩</div>
+                <h3>Female Patients</h3>
+                <p id="femalePatients">0</p>
+            </div>
+
+        </section>
+
+        <section class="section-card" id="addPatient">
+
+            <div class="section-heading">
+                <h2>Add New Patient</h2>
+                <p>Enter the basic information below.</p>
+            </div>
+
+            <form id="patientForm">
+
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Patient Name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="patientAge"
+                    placeholder="Patient Age"
+                    min="1"
+                    max="120"
+                    required
+                >
+
+                <select id="patientGender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    + Add Patient
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="section-card" id="records">
+
+            <div class="section-heading">
+                <h2>Patient Records</h2>
+                <p>View and manage basic patient information.</p>
+            </div>
+
+            <div class="search-area">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by patient name or ID..."
+                >
+
+                <button onclick="searchPatients()" class="primary-btn">
+                    Search
+                </button>
+
+                <button onclick="showPatients()" class="secondary-btn">
+                    Show All
+                </button>
+               
+                <button onclick="exportPatients()" class="export-btn">
+                    Download CSV
+                </button>
+            </div>
+
+            <div id="patientList" class="patient-grid"></div>
+
+            <p id="noResults"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 VitalCare Clinic | Patient Information Portal</p>
+        <p>Student Project Demo</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
